@@ -17,8 +17,9 @@ public class TestDeserialization
     [Test]
     public void TestDeserialize()
     {
-        BoForm _deserializedSampleForm = (BoForm)new XmlDeserializer().Deserialize(_sampleFormAsXml);
-        Console.WriteLine(_deserializedSampleForm.FormContent.ToString());
+        BoForm? deserializedSampleForm = new XmlDeserializer().Deserialize<BoForm>(_sampleFormAsXml);
+        Assert.That(deserializedSampleForm, Is.TypeOf<BoForm>());
+        Console.WriteLine(deserializedSampleForm.FormContent.ToString());
     }
     [Test]
     public void TestGenericTypeParser()

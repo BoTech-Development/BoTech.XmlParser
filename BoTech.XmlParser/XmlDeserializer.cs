@@ -1,4 +1,5 @@
 ﻿using System.Reflection;
+using System.Runtime.CompilerServices;
 using BoTech.XmlParser.Helper.Deserializer;
 using BoTech.XmlParser.Models;
 using BoTech.XmlParser.Models.Deserializer;
@@ -17,18 +18,36 @@ public class XmlDeserializer
     /// Deserialize any XML.
     /// </summary>
     /// <param name="xml"></param>
-    /// <typeparam name="T"></typeparam>
     /// <returns></returns>
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    [Obsolete("This method will be removed in v1.2.0! Please use T? Deserialize<T>(string xml) instead.")]
     public object? Deserialize(string xml)
+    {
+        return Deserialize(xml, Assembly.GetCallingAssembly());
+    }
+
+    /// <summary>
+    /// Deserialize XML into the specified type.
+    /// </summary>
+    /// <param name="xml">The XML string to deserialize.</param>
+    /// <typeparam name="T">The type represented by the XML.</typeparam>
+    /// <returns>The deserialized value, or <c>null</c> when the XML has no value.</returns>
+    public T? Deserialize<T>(string xml)
+    {
+        return (T?)Deserialize(xml, typeof(T).Assembly);
+    }
+
+    private object? Deserialize(string xml, Assembly callingAssembly)
     {
         GroupedXmlStringNode masterParentNode = CreateInitialNestedXmlStructureFromSplitXml(
             SplitXmlStringByLessThanCharAndRemoveSpacesAndNewLineSymbols(xml));
         XmlNode node = new GroupedXmlStringToXmlNodeConverter().ConvertGroupedXmlNodesToXmlNodes(masterParentNode);
-        InitializeTypeHelper(Assembly.GetCallingAssembly());
+        InitializeTypeHelper(callingAssembly);
         CheckResolveAndInstantiateNodesRecursive(node);
         TypeResolver.Clear();
         return node.Children[0].Value;
     }
+
     /// <summary>
     /// Inits all helper objects.
     /// </summary>

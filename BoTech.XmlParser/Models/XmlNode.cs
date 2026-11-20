@@ -63,6 +63,11 @@ public class XmlNode
                         xmlName,
                         string.Empty,
                         null);
+    /// <summary>
+    /// Creates an XML node that represents a property identifier. For instance when the parent node is defined as &ltItemsControl&gt and the property identifier is defined as &ltItemsControl.ItemTemplate&gt
+    /// </summary>
+    /// <param name="nameOfParentClassAndProperty">The name of the parent class and property.</param>
+    /// <returns>An XML node with a PROPERTYIDENTIFIER name.</returns>
     public static XmlNode CreatePropertyIdentifierXmlNode(string nameOfParentClassAndProperty) 
         => new XmlNode("PROPERTYIDENTIFIER",
             "PROPERTYIDENTIFIER",

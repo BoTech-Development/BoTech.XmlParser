@@ -198,7 +198,7 @@ public class TestSerialization
     [Test]
     public void SerializationTest()
     {
-        string xml = new XmlSerializer().Serialize(_sampleForm);
+        string xml = new XmlSerializer().Serialize<BoForm>(_sampleForm);
         Console.WriteLine(xml);
     }
 }
