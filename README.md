@@ -7,7 +7,7 @@
 ## Versions
 | Version      | Status                                                                    |
 |--------------|---------------------------------------------------------------------------|
-| v1.2.0.x.LTS | Not started yet. I will begin when it becomes clear that important features are missing. |
+| v1.2.0.x.LTS | Currently working on. |
 | v1.1.0.1.STS | Standard Term support until v1.2 is release. Since v1.2 is not planned at the moment, this version will be supported in the long term. As soon as bugs are reported, they will be fixed.  |
 
 ## Installation
