@@ -6,16 +6,10 @@ on:
     branches:
       - master
       - v1.2
-      - v1.1
-      - v1.2.0.x.LTS
-      - v1.1.0.x.STS
   pull_request:
     branches:
       - master
       - v1.2
-      - v1.1
-      - v1.2.0.x.LTS
-      - v1.1.0.x.STS
 
 jobs:
   build:
@@ -25,9 +19,6 @@ jobs:
         branch:
           - master
           - v1.2
-          - v1.1
-          - v1.2.0.x.LTS
-          - v1.1.0.x.STS
         configuration: [Debug, Release]
 
     runs-on: windows-latest
