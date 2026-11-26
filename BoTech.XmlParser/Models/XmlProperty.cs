@@ -11,7 +11,7 @@ public class XmlProperty
     /// </summary>
     public string PropertyName { get; init; }
     /// <summary>
-    /// The actual name defined by the <see cref="XmlName"/> attribute.
+    /// The actual name defined by the <see cref="Attributes.XmlName"/> attribute.
     /// </summary>
     public string XmlName { get; init; }
     /// <summary>

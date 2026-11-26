@@ -1,36 +1,54 @@
 name: .NET Core Desktop
 
 on:
+  workflow_dispatch:
   push:
-    branches: [ "master" ]
+    branches:
+      - master
+      - v1.2
+      - v1.1
+      - v1.2.0.x.LTS
+      - v1.1.0.x.STS
   pull_request:
-    branches: [ "master" ]
+    branches:
+      - master
+      - v1.2
+      - v1.1
+      - v1.2.0.x.LTS
+      - v1.1.0.x.STS
 
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
+        branch:
+          - master
+          - v1.2
+          - v1.1
+          - v1.2.0.x.LTS
+          - v1.1.0.x.STS
         configuration: [Debug, Release]
 
-    runs-on: windows-latest  # For a list of available runner types, refer to
-                             # https://help.github.com/en/actions/reference/workflow-syntax-for-github-actions#jobsjob_idruns-on
+    runs-on: windows-latest
 
     steps:
-    - name: Checkout
+    - name: Checkout ${{ matrix.branch }}
       uses: actions/checkout@v4
       with:
+        ref: ${{ matrix.branch }}
         fetch-depth: 0
 
-    # Install the .NET Core workload
     - name: Install .NET Core
       uses: actions/setup-dotnet@v4
       with:
         dotnet-version: 10.0.x
-    - name: Install dependencies
-      run: dotnet restore
-    # Build all Projects
-    - name: Build
-      run: dotnet build --no-restore
-    # Runs all Tests
-    - name: Test with the dotnet CLI
-      run: dotnet test --no-build
+
+    - name: Restore solution
+      run: dotnet restore BoTech.XmlParser.slnx
+
+    - name: Build solution
+      run: dotnet build BoTech.XmlParser.slnx --configuration ${{ matrix.configuration }} --no-restore
+
+    - name: Run tests
+      run: dotnet test BoTech.XmlParser.Tests/BoTech.XmlParser.Tests.csproj --configuration ${{ matrix.configuration }} --no-build
