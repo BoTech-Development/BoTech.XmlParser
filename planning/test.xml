@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?botech-xmlparser?>
+<users>
+    <!--Here are some users-->
+    <user name="Florian"
+          age="19.9"
+          workingAt="Benteler Steel Tube Gmbh ">
+    </user>
+
+</users>
