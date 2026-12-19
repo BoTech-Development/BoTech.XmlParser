@@ -1,1 +1,4 @@
-<Solution />
+<Solution>
+  <Project Path="BoTech.Grammar.Base/BoTech.Grammar.csproj" Id="7e514431-827b-48df-8eb5-8bd7c8478901" />
+  <Project Path="BoTech.Grammar.Tests/BoTech.Grammar.Tests.csproj" Id="5eb1c889-8f0e-41ca-a623-30978da0ac9f" />
+</Solution>
