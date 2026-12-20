@@ -11,13 +11,11 @@ namespace BoTech.Grammar.Rules.Extensions
     {
         public static void TextComparisonRule(this RuleBuilder builder, string expectedText)
         {
-            builder.CurrentRuleInCallStack.Add(new TextComparisonRule(expectedText));
-            //return builder;
+            builder.CurrentRulesInCallStack.Add(new TextComparisonRule(expectedText));
         }
         public static void RegexRule(this RuleBuilder builder, string regexPattern)
         {
-            builder.CurrentRuleInCallStack.Add(new RegexRule(regexPattern));
-            //return builder;
+            builder.CurrentRulesInCallStack.Add(new RegexRule(regexPattern));
         }
     }
 }

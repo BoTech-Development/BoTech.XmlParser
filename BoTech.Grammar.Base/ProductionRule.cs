@@ -9,9 +9,9 @@ namespace BoTech.Grammar
     public class ProductionRule
     {
         private RuleBuilder _builder;
-        public string Name { get; set; }
+        public string Name { get; init; }
 
-        public IRule Rule { get; set; }
+        public IRule Rule { get; private set; }
         internal ProductionRule()
         {
 
@@ -27,7 +27,7 @@ namespace BoTech.Grammar
 
         public void Build()
         {
-            Rule = _builder.CurrentRuleInCallStack.First();
+            Rule = _builder.CurrentRulesInCallStack.First();
         }
     }
 }

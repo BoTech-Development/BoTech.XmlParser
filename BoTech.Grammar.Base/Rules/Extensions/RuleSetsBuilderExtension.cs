@@ -7,32 +7,39 @@ namespace BoTech.Grammar.Rules.Extensions
 {
     public static class RuleSetsBuilderExtension
     {
-        public static RuleBuilder CombiningRule(this RuleBuilder builder, Action<RuleBuilder> configure)
+        public static void CombiningRule(this RuleBuilder builder, Action<RuleBuilder> configure)
         {
-
-            return new CombiningRule(rules)
+            RuleBuilder subRuleBuilder = new RuleBuilder();
+            configure.Invoke(subRuleBuilder);
+            builder.CurrentRulesInCallStack.Add(new CombiningRule(subRuleBuilder.CurrentRulesInCallStack));
         }
 
-        public static RuleBuilder AlternatingRule(this RuleBuilder builder, Action<RuleBuilder> configure)
+        public static void AlternatingRule(this RuleBuilder builder, Action<RuleBuilder> configure)
         {
-            return AddRuleSet(builder, configure, rules => new AlternatingRule(rules));
+            RuleBuilder subRuleBuilder = new RuleBuilder();
+            configure.Invoke(subRuleBuilder);
+            builder.CurrentRulesInCallStack.Add(new AlternatingRule(subRuleBuilder.CurrentRulesInCallStack));
         }
 
-        public static RuleBuilder AnyNumberOfTimesRule(this RuleBuilder builder, Action<RuleBuilder> configure)
+        public static void AnyNumberOfTimesRule(this RuleBuilder builder, Action<RuleBuilder> configure)
         {
-            return AddRuleSet(builder, configure, rules => new AnyNumberOfTimesRule(rules));
+            RuleBuilder subRuleBuilder = new RuleBuilder();
+            configure.Invoke(subRuleBuilder);
+            builder.CurrentRulesInCallStack.Add(new AnyNumberOfTimesRule(subRuleBuilder.CurrentRulesInCallStack));
         }
 
-        public static RuleBuilder AtLeastOneTimeRule(this RuleBuilder builder, Action<RuleBuilder> configure)
+        public static void AtLeastOneTimeRule(this RuleBuilder builder, Action<RuleBuilder> configure)
         {
-            return AddRuleSet(builder, configure, rules => new AtLeastOneTimeRule(rules));
+            RuleBuilder subRuleBuilder = new RuleBuilder();
+            configure.Invoke(subRuleBuilder);
+            builder.CurrentRulesInCallStack.Add(new AtLeastOneTimeRule(subRuleBuilder.CurrentRulesInCallStack));
         }
 
-        public static RuleBuilder ZeroOrOneTimeRule(this RuleBuilder builder, Action<RuleBuilder> configure)
+        public static void ZeroOrOneTimeRule(this RuleBuilder builder, Action<RuleBuilder> configure)
         {
-            return AddRuleSet(builder, configure, rules => new ZeroOrOneTimeRule(rules));
+            RuleBuilder subRuleBuilder = new RuleBuilder();
+            configure.Invoke(subRuleBuilder);
+            builder.CurrentRulesInCallStack.Add(new ZeroOrOneTimeRule(subRuleBuilder.CurrentRulesInCallStack));
         }
-
-
     }
 }

@@ -1,4 +1,5 @@
-﻿using BoTech.Grammar.Rules.Extensions;
+﻿using BoTech.Grammar.Rules.Base;
+using BoTech.Grammar.Rules.Extensions;
 
 namespace BoTech.Grammar.Tests
 {
@@ -12,16 +13,14 @@ namespace BoTech.Grammar.Tests
             mainRule.CreateRuleBuilder()
                 .CombiningRule(sequence =>
                 {
-                    sequence
-                        .AtLeastOneTimeRule(repeated => repeated.TextComparisonRule("Developers, "))
-                        .TextComparisonRule("makes C# a great programming language!");
-                    sequence
-                        .AtLeastOneTimeRule(repeated => repeated.TextComparisonRule("Developers, "))
-                        .TextComparisonRule("makes F# a great programming language!");
+                    sequence.AtLeastOneTimeRule(repeated => repeated.TextComparisonRule("Developers, "));
+                    sequence.TextComparisonRule("makes C# a great programming language! ");
+                    sequence.AtLeastOneTimeRule(repeated => repeated.TextComparisonRule("Developers, "));
+                    sequence.TextComparisonRule("makes F# a great programming language!");
                 });
             mainRule.Build();
-
-            Assert.IsNotNull(mainRule.Rule);
+            Assert.IsTrue(mainRule.IsMatch(TextAnalysisState.CreateFromString(
+                "Developers, Developers, makes C# a great programming language! Developers, Developers, Developers, makes F# a great programming language!")).Success);
         }
     }
 }

@@ -12,9 +12,9 @@ namespace BoTech.Grammar.Rules.TextRules
         {
             if (currentState.ToAnalyzeText
                 .Substring(currentState.CurrentSubStringStartIndex, currentState.CurrentSubStringLength)
-                .Equals(ExpectedText))
+                .StartsWith(ExpectedText))
             {
-                currentState.CurrentSubStringStartIndex = currentState.CurrentSubStringLength;
+                currentState.CurrentSubStringStartIndex = currentState.CurrentSubStringStartIndex + ExpectedText.Length;
                 return TextAnalysisResult.CreateSuccess(currentState);
             }
             return TextAnalysisResult.CreateFail(currentState);

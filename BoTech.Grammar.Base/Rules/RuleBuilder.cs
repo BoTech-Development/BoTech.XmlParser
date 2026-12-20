@@ -8,6 +8,6 @@ namespace BoTech.Grammar.Rules
 {
     public class RuleBuilder
     {
-        public List<IRule> CurrentRuleInCallStack { get; set; }
+        public List<IRule> CurrentRulesInCallStack { get; set; } = new();
     }
 }
