@@ -9,6 +9,11 @@ namespace BoTech.Grammar.Rules.TextRules
     internal class RegexRule(string regexPattern) : ITextRule
     {
         public string RegexPattern { get; init; } = regexPattern;
+        /// <summary>
+        /// Attempts to match the configured regular expression against the remaining text.
+        /// </summary>
+        /// <param name="currentState">The text analysis state to evaluate.</param>
+        /// <returns>The resulting text analysis state indicating whether the regular expression matched.</returns>
         public TextAnalysisResult TryToApplyOn(TextAnalysisState currentState)
         {
             Regex evaluator = new Regex(RegexPattern);

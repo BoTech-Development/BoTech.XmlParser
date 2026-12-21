@@ -8,6 +8,11 @@ namespace BoTech.Grammar.Rules.RuleSets
     internal class AtLeastOneTimeRule(List<IRule> subRules) : IRuleSet
     {
         public List<IRule> SubRules { get; init; } = subRules;
+        /// <summary>
+        /// Checks if all rules can be applied at least one time to the given state.
+        /// </summary>
+        /// <param name="currentState"></param>
+        /// <returns>A success result when all Rules are applicable at least once to the current state.</returns>
         public TextAnalysisResult TryToApplyOn(TextAnalysisState currentState)
         {
             TextAnalysisState initialState = (TextAnalysisState)currentState.Clone();
