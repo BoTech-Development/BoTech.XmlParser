@@ -13,7 +13,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\BoTech.Grammar.Base\BoTech.Grammar.csproj" />
+    <ProjectReference Include="..\BoTech.Grammar\BoTech.Grammar.csproj" />
   </ItemGroup>
 
   <ItemGroup>
