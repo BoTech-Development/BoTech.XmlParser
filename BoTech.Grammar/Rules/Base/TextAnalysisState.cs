@@ -33,7 +33,7 @@ namespace BoTech.Grammar.Rules.Base
         public int CurrentSubStringStartIndex
         {
             get => field;
-            set
+            init
             {
                 field = value;
                 CurrentSubStringLength = CurrentSubStringEndIndex - CurrentSubStringStartIndex;
@@ -46,7 +46,7 @@ namespace BoTech.Grammar.Rules.Base
         public int CurrentSubStringEndIndex
         {
             get => field;
-            set
+            init
             {
                 field = value;
                 CurrentSubStringLength = CurrentSubStringEndIndex - CurrentSubStringStartIndex;

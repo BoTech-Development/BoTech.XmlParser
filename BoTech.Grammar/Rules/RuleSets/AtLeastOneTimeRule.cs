@@ -7,6 +7,7 @@ namespace BoTech.Grammar.Rules.RuleSets
 {
     internal class AtLeastOneTimeRule(List<IRule> subRules) : IRuleSet
     {
+        public Action<TextAnalysisResult>? OnSuccess { get; init; }
         public List<IRule> SubRules { get; init; } = subRules;
         /// <summary>
         /// Checks if all rules can be applied at least one time to the given state.
@@ -26,11 +27,11 @@ namespace BoTech.Grammar.Rules.RuleSets
                     if (!ruleResult.Success)
                     {
                         if (appearedFirstTime)
-                            return TextAnalysisResult.CreateSuccess(initialState);
-                        return TextAnalysisResult.CreateFail(initialState);
+                            return TextAnalysisResult.CreateSuccess(this, currentState, initialState);
+                        return TextAnalysisResult.CreateFail(initialState, initialState);
                     }
+                    currentState = ruleResult.NewStateAfterRun;
                 }
-                initialState = (TextAnalysisState)currentState.Clone();
                 appearedFirstTime = true;
             }
         }

@@ -4,8 +4,9 @@ using System.Text;
 
 namespace BoTech.Grammar.Rules.Base
 {
-    public interface IRule
+    public interface IRule : IListenableOnSuccess
     {
+       
         /// <summary>
         /// Attempts to apply the rule on the provided text analysis state.
         /// </summary>

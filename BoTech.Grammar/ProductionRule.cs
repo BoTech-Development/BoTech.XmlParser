@@ -9,7 +9,7 @@ namespace BoTech.Grammar
     /// <summary>
     /// This class defines a production rule. For instance StartRule => "Hello" | "Hi" | "Good morning"
     /// </summary>
-    public class ProductionRule
+    public class ProductionRule : IListenableOnSuccess
     {
         /// <summary>
         /// The rule builder for constructing the rule.
@@ -22,7 +22,9 @@ namespace BoTech.Grammar
         /// <summary>
         /// The rule associated with this production rule.
         /// </summary>
-        public IRule Rule { get; private set; } 
+        public IRule Rule { get; private set; }
+        public Action<TextAnalysisResult>? OnSuccess { get; init; }
+
         internal ProductionRule()
         {
 

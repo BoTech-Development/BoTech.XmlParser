@@ -7,6 +7,7 @@ namespace BoTech.Grammar.Rules.RuleSets
 {
     internal class AnyNumberOfTimesRule(List<IRule> subRules) : IRuleSet
     {
+        public Action<TextAnalysisResult>? OnSuccess { get; init; }
         public List<IRule> SubRules { get; init; } = subRules;
         /// <summary>
         /// Repeatedly applies the subrules to the current text analysis state until a subrule cannot be applied.
@@ -15,7 +16,7 @@ namespace BoTech.Grammar.Rules.RuleSets
         /// <returns>The result containing the state from before the last unsuccessful subrule application.</returns>
         public TextAnalysisResult TryToApplyOn(TextAnalysisState currentState)
         {
-            TextAnalysisState lastState = (TextAnalysisState)currentState.Clone();
+            TextAnalysisState intialState = (TextAnalysisState)currentState.Clone();
             TextAnalysisResult result;
             while (true)
             {
@@ -23,9 +24,9 @@ namespace BoTech.Grammar.Rules.RuleSets
                 {
                     result = rule.TryToApplyOn(currentState);
                     if (!result.Success)
-                        return TextAnalysisResult.CreateSuccess(lastState);
+                        return TextAnalysisResult.CreateSuccess(this, currentState, intialState);
+                    currentState = result.NewStateAfterRun;
                 }
-                lastState = (TextAnalysisState)currentState.Clone();
             }
         }
     }

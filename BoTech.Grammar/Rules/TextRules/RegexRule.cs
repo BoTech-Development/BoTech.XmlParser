@@ -8,6 +8,7 @@ namespace BoTech.Grammar.Rules.TextRules
 {
     internal class RegexRule(string regexPattern) : ITextRule
     {
+        public Action<TextAnalysisResult>? OnSuccess { get; init; }
         public string RegexPattern { get; init; } = regexPattern;
         /// <summary>
         /// Attempts to match the configured regular expression against the remaining text.
@@ -20,10 +21,14 @@ namespace BoTech.Grammar.Rules.TextRules
             Match match = evaluator.Match(currentState.GetCurrentTextToAnalyse());
             if (match.Success)
             {
-                currentState.CurrentSubStringEndIndex = match.Index + match.Length;
-                return TextAnalysisResult.CreateSuccess(currentState);
+                return TextAnalysisResult.CreateSuccess(this, new TextAnalysisState 
+                { 
+                    ToAnalyzeText = currentState.ToAnalyzeText,
+                    CurrentSubStringEndIndex = currentState.CurrentSubStringEndIndex,
+                    CurrentSubStringStartIndex = currentState.CurrentSubStringStartIndex + match.Length
+                }, currentState);
             }
-            return TextAnalysisResult.CreateFail(currentState);
+            return TextAnalysisResult.CreateFail(currentState, currentState);
         }
     }
 }

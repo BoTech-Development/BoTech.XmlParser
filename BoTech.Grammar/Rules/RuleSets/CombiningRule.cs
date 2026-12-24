@@ -11,6 +11,7 @@ namespace BoTech.Grammar.Rules.RuleSets
     /// <param name="subRules">The rules to apply in sequence.</param>
     internal class CombiningRule(List<IRule> subRules) : IRuleSet
     {
+        public Action<TextAnalysisResult>? OnSuccess { get; init; }
         public List<IRule> SubRules { get; init; } = subRules;
         /// <summary>
         /// Checks if all the rules in the set can be applied on the given state in sequence.
@@ -26,9 +27,10 @@ namespace BoTech.Grammar.Rules.RuleSets
             {
                 result = rule.TryToApplyOn(currentState);
                 if (!result.Success)
-                    return TextAnalysisResult.CreateFail(initialState);
+                    return TextAnalysisResult.CreateFail(currentState, initialState);
+                currentState = result.NewStateAfterRun;
             }
-            return TextAnalysisResult.CreateSuccess(result!.NewStateAfterRun);
+            return TextAnalysisResult.CreateSuccess(this, currentState, initialState);
         }
     }
 }

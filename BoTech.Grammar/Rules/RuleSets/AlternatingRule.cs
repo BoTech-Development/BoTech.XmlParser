@@ -11,6 +11,7 @@ namespace BoTech.Grammar.Rules.RuleSets
     /// <param name="subRules">The ordered set of rules to try.</param>
     internal class AlternatingRule(List<IRule> subRules) : IRuleSet
     {
+        public Action<TextAnalysisResult>? OnSuccess { get; init; }
         public List<IRule> SubRules { get; init; } = subRules;
         /// <summary>
         /// Attempts to apply each sub-rule in sequence to the current analysis state.
@@ -22,15 +23,13 @@ namespace BoTech.Grammar.Rules.RuleSets
         public TextAnalysisResult TryToApplyOn(TextAnalysisState currentState)
         {
             TextAnalysisResult result;
-            TextAnalysisState stateAfterApplyingRule;
             foreach (IRule rule in SubRules)
             {
-                stateAfterApplyingRule = (TextAnalysisState)currentState.Clone();
-                result = rule.TryToApplyOn(stateAfterApplyingRule);
+                result = rule.TryToApplyOn(currentState);
                 if (result.Success)
-                    return TextAnalysisResult.CreateSuccess(stateAfterApplyingRule);
+                    return TextAnalysisResult.CreateSuccess(this, result.NewStateAfterRun, currentState);
             }
-            return TextAnalysisResult.CreateFail(currentState);
+            return TextAnalysisResult.CreateFail(currentState, currentState);
         }
     }
 }

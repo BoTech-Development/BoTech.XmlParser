@@ -13,6 +13,7 @@ namespace BoTech.Grammar.Rules.RuleSets
     /// <param name="subRules">The rules to apply in sequence.</param>
     internal class ZeroOrOneTimeRule(List<IRule> subRules) : IRuleSet
     {
+        public Action<TextAnalysisResult>? OnSuccess { get; init; }
         public List<IRule> SubRules { get; init; } = subRules;
         /// <summary>
         /// Attempts to apply each sub-rule in sequence to the current analysis state.
@@ -27,11 +28,11 @@ namespace BoTech.Grammar.Rules.RuleSets
             {
                 TextAnalysisResult ruleResult = rule.TryToApplyOn(currentState);
                 if (!ruleResult.Success)
-                    return TextAnalysisResult.CreateSuccess(initialState);
+                    return TextAnalysisResult.CreateSuccess(this, initialState, initialState);
 
                 currentState = ruleResult.NewStateAfterRun;
             }
-            return TextAnalysisResult.CreateSuccess(currentState);
+            return TextAnalysisResult.CreateSuccess(this, currentState, initialState);
         }
     }
 }

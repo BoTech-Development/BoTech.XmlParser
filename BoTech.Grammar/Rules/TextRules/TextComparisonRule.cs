@@ -7,6 +7,7 @@ namespace BoTech.Grammar.Rules.TextRules
 {
     internal class TextComparisonRule(string expectedText) : ITextRule
     {
+        public Action<TextAnalysisResult>? OnSuccess { get; init; }
         public string ExpectedText { get; init; } = expectedText;
         /// <summary>
         /// Check if the current text to analyse starts with the expected text. If so, move the current substring start index forward by the length of the expected text and return a success result. Otherwise, return a fail result.
@@ -18,10 +19,14 @@ namespace BoTech.Grammar.Rules.TextRules
             if (currentState.GetCurrentTextToAnalyse()
                 .StartsWith(ExpectedText))
             {
-                currentState.CurrentSubStringStartIndex = currentState.CurrentSubStringStartIndex + ExpectedText.Length;
-                return TextAnalysisResult.CreateSuccess(currentState);
+                return TextAnalysisResult.CreateSuccess(this, new TextAnalysisState() 
+                { 
+                    ToAnalyzeText = currentState.ToAnalyzeText,
+                    CurrentSubStringStartIndex = currentState.CurrentSubStringStartIndex + ExpectedText.Length,
+                    CurrentSubStringEndIndex = currentState.CurrentSubStringEndIndex
+                }, currentState);
             }
-            return TextAnalysisResult.CreateFail(currentState);
+            return TextAnalysisResult.CreateFail(currentState, currentState);
         }
     }
 }
